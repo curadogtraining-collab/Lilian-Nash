@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nash · Plan de Entrenamiento | CuraDog Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="curadog.css">
+</head>
+<body>
+
+<script id="plan-config">
+const PLAN = {
+  dogs:     "Nash",
+  owner:    "Lilian",
+  location: "Curazao",
+  year:     "2026",
+  lang:     "es",
+  planType: "Plan de Evaluación y Entrenamiento · 2026",
+  heroImg:  "images/acariciando a nash.jpeg",
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-plan]').forEach(el => {
+    const v = PLAN[el.dataset.plan];
+    if (v !== undefined) el.textContent = v;
+  });
+  const bg = document.getElementById('heroBg');
+  if (bg) bg.style.backgroundImage = 'url("' + PLAN.heroImg + '")';
+  document.title = PLAN.dogs + ' · Plan de Entrenamiento | CuraDog Training';
+});
+</script>
+
+<div id="progressBar"></div>
+
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-plan="planType"></div>
+    <div class="medallion" aria-hidden="true">
+      <div class="arc-text">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <path id="arcTop" d="M 60,200 a 140,140 0 1,1 280,0" />
+            <path id="arcBot" d="M 60,200 a 140,140 0 1,0 280,0" />
+          </defs>
+          <text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">CURADOG · TRAINING · CARE</textPath></text>
+          <text><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BEHAVIOR · GUIDANCE · <tspan data-plan="year"></tspan></textPath></text>
+        </svg>
+      </div>
+      <div class="ring"><div class="ring-inner"><img src="logo.png" alt="CuraDog Training" /></div></div>
+    </div>
+    <h1><span class="hl" data-plan="dogs"></span><br>Plan de Entrenamiento</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Tiene inseguridad frente a personas desconocidas, pero muestra curiosidad, acepta ayuda y consigue atravesar sus miedos con bastante rapidez.</p>
+    <div class="hero-meta">
+      <span>Para <strong data-plan="owner"></strong></span>
+      <span>Ubicación <strong data-plan="location"></strong></span>
+      <span>Preparado por <strong>CuraDog Training</strong></span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<nav class="toc-nav" id="tocNav">
+  <div class="toc-inner">
+    <div class="toc-brand">
+      <img src="logo.png" alt="CuraDog">
+      <span class="toc-logo" data-plan="dogs"></span>
+    </div>
+    <div class="toc-spacer"></div>
+    <div class="toc-drop-wrap">
+      <button class="toc-current-btn" id="tocBtn">
+        <span id="tocCurrentLabel">1 · Introducción</span>
+        <span class="toc-arrow">▾</span>
+      </button>
+      <div class="toc-dropdown" id="tocDropdown">
+        <ul class="toc-drop-list" id="tocDropList">
+          <li><a href="#s1">1 · Introducción</a></li>
+          <li><a href="#s2">2 · Perfil</a></li>
+          <li><a href="#s3">3 · Áreas Clave de Enfoque</a></li>
+          <li><a href="#s4">4 · Análisis de Comportamiento</a></li>
+          <li><a href="#s5">5 · Vida Diaria y Manejo</a></li>
+          <li><a href="#s6">6 · Opciones de Entrenamiento</a></li>
+          <li><a href="#s7">7 · Recomendación</a></li>
+          <li><a href="#s8">8 · Precios</a></li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn-pdf" type="button" onclick="downloadPDF()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      PDF
+    </button>
+  </div>
+</nav>
+
+<button class="fab-pdf" type="button" onclick="downloadPDF()">PDF</button>
+
+<main class="main-container">
+
+  <div class="doc-header section" id="doc-top">
+    <p class="overline" data-plan="planType"></p>
+    <h2>Plan de Evaluación y Entrenamiento<br>para <em data-plan="dogs"></em></h2>
+    <div class="gold-line"></div>
+    <p class="meta">Evaluación conductual y opciones de entrenamiento &nbsp;·&nbsp; <span data-plan="location"></span> &nbsp;·&nbsp; <span data-plan="year"></span></p>
+  </div>
+
+  <!-- S1 · Introducción -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div class="section-title-group">
+        <div class="section-overline">Introducción</div>
+        <h2 class="section-title">Situación Actual de Nash</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="section-with-image ir">
+      <div>
+        <p>Nash no pertenece originalmente a Lilian. Fue rescatado por una amiga suya que ya tenía demasiados perros en casa y no podía continuar cuidándolo, por lo que Lilian aceptó recibirlo temporalmente mientras encuentran una familia adecuada para él.</p>
+        <p>Lilian ya había tenido dos perros anteriormente, pero ambos fallecieron. Aunque Nash le parece un perro muy amigable, actualmente no se ve con el tiempo ni la energía necesarios para asumir permanentemente la responsabilidad de otro perro. Por ese motivo, el objetivo no es solamente mejorar la convivencia mientras permanece con ella, sino ayudarlo a desarrollar una conducta que facilite su futura adopción.</p>
+        <ul class="lux-list">
+          <li>Objetivo general: mejorar su confianza, facilitar su adaptación y prepararlo para encontrar un hogar definitivo.</li>
+          <li>Nash fue encontrado con un collar cerca del área de Dendunki.</li>
+          <li>No se sabe si se perdió, si se escapó o si fue abandonado.</li>
+        </ul>
+        <div class="callout callout-gold">
+          <div class="ct">⚠ Origen Desconocido</div>
+          <p>Se intentó localizar a sus posibles dueños mediante internet, pero hasta el momento no se ha encontrado información que permita saber de dónde viene.</p>
+        </div>
+      </div>
+      <div class="section-image-wrapper">
+        <img src="images/Nash viendome nervioso dentro de cas.jpeg" alt="Nash mantiene distancia al ver a una persona nueva" />
+        <div class="img-caption">Nash observa con cautela al ver a una persona desconocida</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- S2 · Perfil -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div class="section-title-group">
+        <div class="section-overline">Perfil</div>
+        <h2 class="section-title">Temperamento y Adaptación de Nash</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="section-with-image il">
+      <div class="section-image-wrapper">
+        <img src="images/Nash ciendome tranquilo dentro de casa.jpeg" alt="Nash de pie, tranquilo, dentro de la casa" />
+        <div class="img-caption">Nash se muestra tranquilo y cómodo dentro de la vivienda</div>
+      </div>
+      <div>
+        <p>Nash entra fácilmente a la vivienda y parece disfrutar estar dentro, especialmente cerca del baño o de habitaciones donde encuentra más aire fresco. Esto hace pensar que anteriormente pudo haber vivido dentro de una casa o, por lo menos, estaba acostumbrado a entrar en espacios cerrados.</p>
+        <p>Muchos perros con miedos muy intensos evitan entrar a lugares donde sienten que sus posibilidades de escapar son limitadas. Nash no mostró esta dificultad y utiliza el interior como un lugar donde puede descansar cómodamente. Aunque no conocemos por completo su historia, no observé señales que me hagan pensar que estemos frente a un perro con un trauma severo.</p>
+        <ul class="lux-list">
+          <li>Naturaleza tranquila, sumisa y desconfiada ante situaciones que todavía no conoce.</li>
+          <li>Supera esa desconfianza con relativa rapidez cuando la experiencia se maneja de forma correcta.</li>
+          <li>Responde bien a personas conocidas; su inseguridad aparece principalmente frente a personas nuevas.</li>
+        </ul>
+        <span class="tag-pill" style="background:var(--success-bg);color:var(--success-text);border:1px solid var(--success-border);">Perro pasivo y poco reactivo</span>
+        <div class="callout callout-success" style="margin-top:1.2rem;">
+          <div class="ct">✓ Sin Señales de Trauma Severo</div>
+          <p>Su comportamiento encaja mejor con un perro naturalmente tranquilo, sumiso y desconfiado ante situaciones que todavía no conoce.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="image-banner section">
+    <img src="images/acariciando a nas 2.jpg" alt="Nash aceptando contacto cercano" />
+    <div class="image-banner-overlay">
+      <div class="banner-quote">
+        <div class="q">"En pocos segundos empezó a relajarse, aceptó la interacción y terminó mostrando suficiente confianza como para saltar sobre mí de forma amistosa."</div>
+        <div class="qa">Field Note · CuraDog Training</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 · Áreas Clave de Enfoque -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div class="section-title-group">
+        <div class="section-overline">Enfoque</div>
+        <h2 class="section-title">Áreas Clave de Enfoque</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <p>Nash no parece ser un caso especialmente difícil. Tiene inseguridad frente a personas desconocidas, pero muestra curiosidad, acepta ayuda y consigue atravesar sus miedos con bastante rapidez. Tampoco observé agresividad, reactividad fuerte hacia otros perros ni problemas para permanecer dentro de una vivienda.</p>
+    <ul class="lux-list list-orange">
+      <li>Inseguridad frente a personas desconocidas, aunque con curiosidad e interés en acercarse.</li>
+      <li>Inseguridad alrededor de la persona que trabaja limpiando la casa.</li>
+      <li>Necesidad de evaluar directamente cómo se relaciona con otros perros antes de un programa interno o la guardería regular.</li>
+      <li>Paseos que todavía no se aprovechan como oportunidad de exposición gradual a sonidos, movimientos, personas, perros y situaciones cotidianas.</li>
+    </ul>
+    <p>El trabajo debería centrarse en mejorar su seguridad frente a personas y ambientes nuevos, aumentar su disposición a acercarse e interactuar y enseñarle formas más funcionales de responder cuando algo le genera incertidumbre. La meta sería que, en lugar de mantenerse apartado o intentar esconderse, pueda observar, acercarse y participar con mayor confianza.</p>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- S4 · Análisis de Comportamiento -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div class="section-title-group">
+        <div class="section-overline">Evaluación</div>
+        <h2 class="section-title">Análisis de Comportamiento</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="section-with-image ir">
+      <div>
+        <p>Cuando llegué a la casa, Lilian llamó a Nash y él respondió acercándose con bastante rapidez. Al verme, se detuvo y prefirió mantener cierta distancia. Esta reacción muestra que responde bien a una persona conocida y que su inseguridad aparece principalmente frente a personas nuevas.</p>
+        <div class="hormone-badges">
+          <div class="hormone-badge"><div class="dot"></div>Curiosidad e interés en acercarse</div>
+          <div class="hormone-badge"><div class="dot"></div>Inseguridad manejable, sin agresividad</div>
+          <div class="hormone-badge"><div class="dot"></div>Respuesta pasiva y sumisa</div>
+          <div class="hormone-badge"><div class="dot"></div>Recuperación rápida ante el contacto</div>
+        </div>
+        <p>Nash siente curiosidad y tiene interés en acercarse, pero al principio la inseguridad lo lleva a observar desde una distancia donde se sienta protegido. No mostró intención de atacar, confrontar ni defenderse de manera agresiva. Su respuesta fue más pasiva y sumisa, basada en mantenerse apartado mientras intentaba entender la situación.</p>
+      </div>
+      <div class="section-image-wrapper">
+        <img src="images/Nash olisqueando cerca de mi.jpeg" alt="Nash olfateando con curiosidad cerca del entrenador" />
+        <div class="img-caption">Nash se acerca a olfatear con curiosidad durante la evaluación</div>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <div class="ct">🛈 Cómo se Redujo la Presión Durante la Evaluación</div>
+      <p>Para reducir la presión, me coloqué de lado o de espaldas, evitando acercarme directamente de frente o mantener contacto visual constante. También utilicé premios para que pudiera relacionar mi presencia con una experiencia agradable. Esta posición corporal permite que un perro inseguro observe y se acerque sin sentir que una persona está caminando directamente hacia él. Después le pedí a Lilian que le colocara la correa para facilitar un acercamiento breve y controlado. Durante los primeros segundos Nash sintió algo de incomodidad, pero rápidamente comenzó a darse cuenta de que no estaba frente a una situación peligrosa. El contacto se acompañó con caricias, voz tranquila, sonidos amistosos y premios.</p>
+    </div>
+    <p class="qb">"Este tipo de acercamiento debe realizarse con cuidado. Cuando se hace de manera incorrecta o se prolonga demasiado, puede aumentar el miedo. En este caso fue posible utilizarlo porque Nash no estaba mostrando agresividad, su nivel de inseguridad era manejable y comenzó a recuperarse casi inmediatamente."</p>
+
+    <div class="subsection">
+      <h3 class="sub-title">Comportamiento Frente a Otros Perros</h3>
+    </div>
+    <div class="section-with-image ir">
+      <div>
+        <p>Al lado de la casa vive un perro que ladra con bastante frecuencia. A pesar de que la valla es relativamente baja, el perro vecino no parecía intentar saltar ni buscar una confrontación directa. Su conducta parecía estar relacionada principalmente con nerviosismo o excitación. Nash no reaccionó de manera significativa ante sus ladridos. No intentó responder, esconderse, escapar ni acercarse para confrontarlo. Esta reacción refuerza la impresión de que tiene una naturaleza pasiva y poco reactiva.</p>
+      </div>
+      <div class="section-image-wrapper">
+        <img src="images/perro que ladra al lado de lacas.jpeg" alt="El perro vecino ladrando detrás de la valla baja" />
+        <div class="img-caption">El perro vecino ladra desde su patio, separado por una valla baja</div>
+      </div>
+    </div>
+    <div class="callout callout-danger">
+      <div class="ct">⚠ Evaluación de Convivencia Pendiente</div>
+      <p>Antes de ingresar a Nash en un programa interno o permitirle participar regularmente en la guardería, todavía sería necesario evaluar directamente cómo se relaciona con otros perros cuando comparte el mismo espacio. Ignorar al perro del vecino es una señal favorable, pero no sustituye una prueba de convivencia supervisada.</p>
+    </div>
+
+    <div class="subsection">
+      <h3 class="sub-title">Comportamiento con la Limpiadora</h3>
+    </div>
+    <div class="section-with-image il">
+      <div class="section-image-wrapper">
+        <img src="images/Nash tomando premios de mi mano.jpeg" alt="Nash tomando premios con la correa puesta" />
+        <div class="img-caption">Nash acepta premios como parte del acercamiento gradual</div>
+      </div>
+      <div>
+        <p>Lilian explicó que Nash también se siente bastante inseguro alrededor de la persona que trabaja limpiando la casa. Para comenzar a mejorar esa relación, utilizamos una forma de acercamiento menos directa. Le pedí que caminara mientras llamaba a Nash y le ofrecía premios. Lilian sostenía la correa para evitar que Nash simplemente se alejara, pero la limpiadora no intentó acariciarlo ni caminar directamente hacia él. Al seguir a una persona que se mueve, Nash puede acercarse sin sentir la misma presión que sentiría si esa persona permaneciera frente a él intentando tocarlo. Durante el ejercicio comenzó a seguirla y a reducir gradualmente la distancia.</p>
+      </div>
+    </div>
+    <div class="callout callout-gold">
+      <div class="ct">⚠ Repetir con Calma</div>
+      <p>Esta práctica debe repetirse ocasionalmente, manteniendo las primeras interacciones simples y agradables. La limpiadora puede caminar con él, entregarle premios y permitir que sea Nash quien poco a poco muestre mayor disposición al contacto. No es necesario apresurar las caricias mientras todavía se encuentre tenso.</p>
+    </div>
+  </section>
+
+  <div class="image-banner section">
+    <img src="images/Nash en la entrada de la casa.jpeg" alt="Nash olfateando cerca de la entrada de la casa" />
+    <div class="image-banner-overlay">
+      <div class="banner-quote">
+        <div class="q">"Nash entra fácilmente a la vivienda y parece disfrutar estar dentro, especialmente cerca del baño o de habitaciones donde encuentra más aire fresco."</div>
+        <div class="qa">Field Note · CuraDog Training</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- S5 · Vida Diaria y Manejo -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-number">05</div>
+      <div class="section-title-group">
+        <div class="section-overline">Rutina</div>
+        <h2 class="section-title">Vida Diaria y Manejo Recomendado</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+
+    <div class="album-feature">
+      <div class="carousel" data-autoplay="5000">
+        <div class="carousel-track">
+          <div class="carousel-slide active">
+            <img src="images/Nash al lado de la casa.jpeg" alt="Nash caminando por el pasillo lateral de la casa" />
+            <div class="carousel-caption"><span class="num">01 / 08</span>Nash caminando junto a la casa</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/Nash en el balcon.jpeg" alt="Nash explorando el patio cubierto" />
+            <div class="carousel-caption"><span class="num">02 / 08</span>Nash explorando el patio cubierto</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/Patio de la casa.jpeg" alt="Nash recorriendo el patio lateral de la casa" />
+            <div class="carousel-caption"><span class="num">03 / 08</span>Nash recorriendo el patio lateral</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/Nash pasenado dentro de la casa.jpeg" alt="Nash paseando cerca del jardín" />
+            <div class="carousel-caption"><span class="num">04 / 08</span>Nash paseando cerca del jardín</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/Patio de la casa, espaciosa y fresca.jpeg" alt="Patio trasero de la casa, amplio y fresco" />
+            <div class="carousel-caption"><span class="num">05 / 08</span>Patio trasero, amplio y fresco</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/Parte frontal del patio, con calle delatne.jpeg" alt="Entrada frontal del patio hacia la calle" />
+            <div class="carousel-caption"><span class="num">06 / 08</span>Entrada frontal hacia la calle</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/parte trasera de la casa.jpeg" alt="Zona trasera de la casa" />
+            <div class="carousel-caption"><span class="num">07 / 08</span>Zona trasera de la casa</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="images/Parte de atrás de la casa, separación.jpeg" alt="Puerta de separación hacia el patio interior" />
+            <div class="carousel-caption"><span class="num">08 / 08</span>Puerta de separación hacia el patio interior</div>
+          </div>
+        </div>
+        <button class="carousel-prev" aria-label="Previous">‹</button>
+        <button class="carousel-next" aria-label="Next">›</button>
+        <div class="carousel-dots"></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="sub-title">Paseos y Exposición</h3>
+    </div>
+    <p>También conviene trabajar su paseo y utilizarlo como una oportunidad de exposición. Nash sí puede caminar con correa, pero los paseos pueden organizarse mejor para ayudarlo a conocer sonidos, movimientos, personas, perros y situaciones cotidianas de manera gradual.</p>
+    <ul class="lux-list list-success">
+      <li>Camina con correa sin dificultad.</li>
+      <li>Puede utilizarse como exposición gradual a estímulos cotidianos.</li>
+      <li>Debe organizarse para introducir sonidos, personas, perros y movimientos poco a poco.</li>
+    </ul>
+
+    <div class="subsection">
+      <h3 class="sub-title">Presentación a Personas Nuevas</h3>
+    </div>
+    <div class="section-with-image ir">
+      <div>
+        <p>Cuando llegue una persona nueva, es preferible evitar que camine directamente hacia Nash, se incline encima de él o intente tocarlo inmediatamente. La persona puede colocarse de lado, ignorarlo durante unos minutos y utilizar premios para darle la oportunidad de acercarse. También puede caminar mientras lo llama, ya que el movimiento puede facilitar que Nash active el comportamiento de seguimiento.</p>
+      </div>
+      <div class="section-image-wrapper">
+        <img src="images/puerta que hace la separación de la casa.jpeg" alt="Puerta con rejas que separa las áreas de la casa" />
+        <div class="img-caption">Puerta que separa las distintas áreas de la casa</div>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <div class="ct">🛈 Encuentros Breves y Positivos</div>
+      <p>Los encuentros deben ser breves y terminar mientras todavía se encuentra relativamente cómodo. Varias experiencias pequeñas y positivas suelen ser más útiles que una exposición demasiado larga en la que termine sintiéndose saturado.</p>
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- S6 · Opciones de Entrenamiento -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <div class="section-number">06</div>
+      <div class="section-title-group">
+        <div class="section-overline">Programas</div>
+        <h2 class="section-title">Opciones de Entrenamiento</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="training-grid stacked">
+
+      <div class="t-card">
+        <div class="t-tier">Opción 1</div>
+        <h3>Basic Obedience Stage 1 + Guardería</h3>
+        <div class="t-sub">"Aprender a comunicarse con Nash"</div>
+        <p>Esta sería la opción más equilibrada si Lilian está dispuesta a aprender cómo manejar a Nash y continuar parte del proceso por su cuenta. Stage 1 se enfoca en enseñar al responsable del perro cómo comunicarse de una forma que el perro pueda entender. Trabajaríamos el establecimiento de límites, el lenguaje corporal, la manera correcta de acercarse, el manejo de la correa, el paseo y la forma de guiar a Nash cuando siente inseguridad. La guardería serviría como complemento para que tenga más oportunidades de conocer personas, perros y ambientes nuevos bajo supervisión. Antes de comenzar, sería necesario realizar un día de prueba para comprobar cómo se adapta y cómo se relaciona con los demás perros. Esta opción funciona mejor cuando Lilian puede practicar entre sesiones. Nosotros enseñaríamos el proceso y corregiríamos el manejo, pero buena parte del avance dependería de que los ejercicios continúen aplicándose en casa.</p>
+      </div>
+
+      <div class="t-card">
+        <div class="t-tier">Opción 2 · Etapas 1 y 2</div>
+        <h3>Complete Basic Obedience + Guardería</h3>
+        <div class="t-sub">"Comandos básicos y manejo del responsable"</div>
+        <p>Esta alternativa permite que nosotros asumamos una parte mayor del trabajo y avancemos más en la conducta general de Nash. Puede combinarse la guardería con Complete Basic Obedience, que incluye las etapas 1 y 2, o con Deep Basic Obedience, que incluye el trabajo de las etapas 1 a 3. Complete Basic Obedience combina la educación del responsable con la enseñanza de comandos básicos. Además de aprender a entender y manejar a Nash, se trabajarían ejercicios como venir, sentarse, quedarse quieto, acostarse y caminar al lado. Los comandos se enseñan utilizando la voz, señales con las manos y presión de correa. La guardería se cobraría por separado. Esta combinación sería adecuada si Lilian quiere que avancemos más con Nash sin depender tanto de que ella realice todo el trabajo diario.</p>
+      </div>
+
+      <div class="t-card">
+        <div class="t-tier">Opción 2 · Etapas 1 a 3</div>
+        <h3>Deep Basic Obedience + Guardería</h3>
+        <div class="t-sub">"Exposición en ambientes reales"</div>
+        <p>Esta alternativa permite que nosotros asumamos una parte mayor del trabajo y avancemos más en la conducta general de Nash. Puede combinarse la guardería con Complete Basic Obedience, que incluye las etapas 1 y 2, o con Deep Basic Obedience, que incluye el trabajo de las etapas 1 a 3. Deep Basic Obedience incluye lo anterior, pero añade exposiciones en ambientes reales. Nash podría trabajar en lugares estratégicos como Punda, la playa, el centro canino y zonas donde tenga contacto con sonidos, personas, perros y situaciones diferentes. Esta opción serviría para que el buen comportamiento no se limite a la casa. También permitiría trabajar directamente su inseguridad en contextos cotidianos y enseñarle a mantener mayor estabilidad cuando sale. La guardería se cobraría por separado. Esta combinación sería adecuada si Lilian quiere que avancemos más con Nash sin depender tanto de que ella realice todo el trabajo diario.</p>
+      </div>
+
+      <div class="t-card featured">
+        <div class="t-tier">Opción 3</div>
+        <h3>Rehabilitación Canina</h3>
+        <div class="t-sub">"El paquete más dirigido a su comportamiento"</div>
+        <p>La rehabilitación es el paquete más directamente orientado al comportamiento que Nash presenta. Antes de confirmar una fecha de ingreso, necesitaríamos evaluar cómo se relaciona con otros perros para saber con cuáles podría compartir el espacio y en qué momento sería posible recibirlo. Durante el programa trabajaríamos con exposiciones controladas a personas, animales, sonidos, ambientes y situaciones nuevas. Buscaríamos desarrollar mayor confianza, más disposición a interactuar y una respuesta más activa cuando algo le genere inseguridad. Queremos que Nash aprenda a observar y acercarse en lugar de esconderse o quedarse bloqueado. También trabajaríamos su capacidad para recuperarse después de una situación que le cause miedo, de modo que pueda adaptarse con mayor facilidad a un nuevo hogar. Esta sería la mejor opción si el objetivo principal es trabajar su bienestar emocional y prepararlo de la forma más completa posible para la adopción. El enfoque no estaría limitado a enseñarle comandos, sino a mejorar cómo responde ante el entorno.</p>
+      </div>
+
+      <div class="t-card">
+        <div class="t-tier">Opción 4</div>
+        <h3>Día de Prueba, Guardería Regular y Paseos</h3>
+        <div class="t-sub">"Alternativa de menor compromiso"</div>
+        <p>Si Lilian no desea comenzar un programa completo de entrenamiento, se puede realizar primero un día de prueba en la guardería. Durante ese día observaríamos cómo se comporta al separarse de ella, cómo responde a un ambiente nuevo y cómo se relaciona con personas y perros. Si la prueba sale bien, Nash podría asistir con regularidad e incorporar paseos cerca del centro canino. Estos paseos permitirían exponerlo a estímulos simples como vehículos, sonidos, personas, perros y movimientos cotidianos. La guardería y los paseos podrían ayudarlo a ganar experiencia y confianza a mediano plazo. Sin embargo, esta opción no garantiza una transformación completa porque el trabajo sería general y no estaría organizado específicamente alrededor de sus miedos y necesidades principales. Serviría como una alternativa de menor compromiso para evitar que permanezca siempre dentro del mismo ambiente y darle experiencias positivas mientras se busca un nuevo hogar.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- S7 · Recomendación -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <div class="section-number">07</div>
+      <div class="section-title-group">
+        <div class="section-overline">Nuestra Sugerencia</div>
+        <h2 class="section-title">Recomendación</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="rec-box">
+      <div class="rec-icon">🏆</div>
+      <h3>Rehabilitación Canina</h3>
+      <div class="rec-tag">"El programa más dirigido a las necesidades de Nash"</div>
+      <p>Por el comportamiento observado, Nash tiene buenas posibilidades de mejorar. Supera sus inseguridades con rapidez, muestra curiosidad, acepta el contacto y no presenta señales claras de agresividad o reactividad intensa.</p>
+      <p>Para la situación actual de Lilian, la rehabilitación canina sería el programa más dirigido a sus necesidades. En ese caso comenzaríamos con una evaluación de convivencia con otros perros y, según el resultado, se determinaría la fecha de ingreso.</p>
+      <div class="rec-price">
+        <small>Duración: 2 a 4 semanas</small>
+        <span class="v">ƒ 1.275,-</span>
+      </div>
+    </div>
+    <div class="callout callout-gold" style="margin-top:2rem;">
+      <div class="ct">⚠ Guardería y Paseos Como Alternativa</div>
+      <p>La opción de guardería y paseos por sí sola también puede ser beneficiosa, pero debe entenderse como una ayuda general. Puede producir mejoras graduales, aunque no sustituye un proceso personalizado de entrenamiento o rehabilitación.</p>
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- S8 · Precios -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <div class="section-number">08</div>
+      <div class="section-title-group">
+        <div class="section-overline">Inversión</div>
+        <h2 class="section-title">Precios</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="p-card">
+        <div class="p-icon">🐾</div>
+        <div class="p-name">Basic Obedience Stage 1</div>
+        <div class="p-sub">"Modalidad privada en casa"</div>
+        <div class="p-amount"><span class="p-cur">ƒ</span> 695.-</div>
+        <ul class="p-details">
+          <li>5 a 7 sesiones de 45 a 90 minutos</li>
+          <li>Límites, lenguaje corporal, manejo de correa y paseo</li>
+          <li>Guardería cotizada por separado</li>
+        </ul>
+        <p class="p-note"><em>Funciona mejor cuando Lilian puede practicar entre sesiones.</em></p>
+      </div>
+
+      <div class="p-card">
+        <div class="p-icon">🌿</div>
+        <div class="p-name">Complete Basic Obedience</div>
+        <div class="p-sub">"Etapas 1 y 2"</div>
+        <div class="p-amount"><span class="p-cur">ƒ</span> 1.045.-</div>
+        <ul class="p-details">
+          <li>Privada: 10 sesiones de 45 a 90 min</li>
+          <li>Interna: 1 a 2 semanas · ƒ 975.-</li>
+          <li>Interna incluye 3 sesiones al regresar a casa</li>
+        </ul>
+        <p class="p-note"><em>Incluye venir, sentarse, quedarse quieto, acostarse y caminar al lado.</em></p>
+      </div>
+
+      <div class="p-card">
+        <div class="p-icon">🏝</div>
+        <div class="p-name">Deep Basic Obedience</div>
+        <div class="p-sub">"Etapas 1 a 3"</div>
+        <div class="p-amount"><span class="p-cur">ƒ</span> 1.350.-</div>
+        <ul class="p-details">
+          <li>Privada: 10 a 12 sesiones de 45 a 90 min</li>
+          <li>Interna: 2 a 3 semanas · ƒ 1.250.-</li>
+          <li>Interna incluye 3 a 5 sesiones al regresar</li>
+        </ul>
+        <p class="p-note"><em>Añade exposiciones en Punda, la playa y el centro canino.</em></p>
+      </div>
+
+      <div class="p-card p-rec">
+        <div class="p-badge">RECOMENDADO</div>
+        <div class="p-icon">🏆</div>
+        <div class="p-name">Rehabilitación Canina</div>
+        <div class="p-sub">"El paquete más dirigido a su comportamiento"</div>
+        <div class="p-amount"><span class="p-cur">ƒ</span> 1.275,-</div>
+        <ul class="p-details">
+          <li>Duración: 2 a 4 semanas</li>
+          <li>Exposiciones controladas a personas, animales y ambientes nuevos</li>
+          <li>Requiere evaluación previa de convivencia con otros perros</li>
+        </ul>
+        <p class="p-note"><em>La forma más completa de preparar a Nash para la adopción.</em></p>
+      </div>
+
+      <div class="p-card">
+        <div class="p-icon">🏠</div>
+        <div class="p-name">Día de Prueba, Guardería y Paseos</div>
+        <div class="p-sub">"Alternativa de menor compromiso"</div>
+        <div class="p-amount"><a href="https://calculator.curadogtraining.com/">Ver calculadora</a></div>
+        <ul class="p-details">
+          <li>Día de prueba en la guardería</li>
+          <li>Paseos cerca del centro canino con exposición a estímulos cotidianos</li>
+          <li>Guardería cotizada según la frecuencia elegida</li>
+        </ul>
+        <p class="p-note"><em>Alternativa de menor compromiso mientras se busca un nuevo hogar para Nash.</em></p>
+      </div>
+
+    </div>
+    <p style="margin-top:1.4rem;font-size:.95rem;">Guardería cotizada por separado: <a href="https://calculator.curadogtraining.com/">calculadora de guardería y hospedaje</a>. Más información sobre Basic Obedience: <a href="https://www.curadogtraining.com/pages/basic-obedience">aquí</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="f-logo-wrap">
+    <img src="logo.png" alt="CuraDog Training" class="f-logo-img">
+    <div class="f-logo">CURADOG TRAINING</div>
+  </div>
+  <div class="f-tag">Structure · Guidance · Transformation</div>
+  <div class="f-line"></div>
+  <p class="f-meta"><span data-plan="owner"></span> &nbsp;·&nbsp; <span data-plan="dogs"></span> &nbsp;·&nbsp; <span data-plan="year"></span> &nbsp;·&nbsp; Private &amp; Confidential</p>
+</footer>
+
+<script src="curadog.js"></script>
+</body>
+</html>
