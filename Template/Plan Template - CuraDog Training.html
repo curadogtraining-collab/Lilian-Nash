@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Training Plan | CuraDog Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="curadog.css">
+<!--
+  CLIENT PLAN: change the href above to ../00 Template/curadog.css
+  when saving as index.html in a client folder.
+-->
+</head>
+<body>
+
+<!--
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  CURADOG TRAINING · PLAN TEMPLATE v2
+  Instructions for Claude — read before touching anything else
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+
+────────────────────────────────────────────────────────────
+STEP 1 · EXTRACT THE WORD DOCUMENT  (run in PowerShell)
+────────────────────────────────────────────────────────────
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = [System.IO.Compression.ZipFile]::OpenRead("FULL\PATH\TO\FILE.docx")
+$entry = $zip.Entries | Where-Object { $_.FullName -eq "word/document.xml" }
+$reader = New-Object System.IO.StreamReader($entry.Open())
+$xml = $reader.ReadToEnd(); $reader.Close(); $zip.Dispose()
+($xml -replace '<[^>]+>', ' ' -replace '\s+', ' ').Trim()
+
+────────────────────────────────────────────────────────────
+STEP 2 · FILL THE PLAN OBJECT  (one place — all auto-fills)
+────────────────────────────────────────────────────────────
+Find <script id="plan-config"> right below this comment.
+Edit ONLY the values inside the PLAN object. These auto-fill
+every [data-plan] element throughout the page — dog name,
+owner, location, year and plan type do NOT need to be
+edited anywhere else.
+
+  dogs        Dog name(s) shown in hero, nav, header, footer
+  owner       Owner name shown in hero and footer
+  location    City / island
+  year        Plan year (default: current year)
+  lang        Language code: en · nl · es · pap
+  planType    Short label for hero badge and doc-header overline
+  heroImg     Filename of hero background (in same folder as index.html)
+
+────────────────────────────────────────────────────────────
+STEP 3 · UPDATE THE NAV  (match actual sections)
+────────────────────────────────────────────────────────────
+Edit the <ul class="toc-drop-list"> to reflect the sections
+you will actually use. Keep the first tocCurrentLabel text
+matching the label of section s1.
+
+────────────────────────────────────────────────────────────
+STEP 4 · FILL SECTION CONTENT
+────────────────────────────────────────────────────────────
+Default section mapping (adapt to the actual document):
+
+  S1   Intro / welcome + general disclaimers
+       Components: section-with-image ir, p, callout-gold
+  S2   Dog profile(s): age, breed, temperament, behaviour
+       Components: section-with-image il, lux-list, callout-success
+  S3   Key focus areas / observed issues
+       Components: p, lux-list list-orange, p
+  S4   Behavioural analysis: observations, why it persists,
+       physical factors, inter-dog dynamics
+       Components: hormone-badges, p, callout-info, qb,
+                   subsection + callout-danger, subsection + callout-gold
+  S5   Daily life: walking, rest, feeding, routine
+       Components: album-feature (carousel), subsection x3,
+                   lux-list list-success, callout-info, callout-danger
+  S6   Specific topics: move, pool safety, environment
+       Components: section-with-image ir, callout-success,
+                   lux-list, subsection, callout-danger, callout-info
+  S7   Training options / phases
+       Components: training-grid (t-card x N, one .featured)
+  S8   Planning options + training depth comparison
+       Components: p, ladder (rung x N), depth-block
+  S9   Recommendation
+       Components: rec-box, callout-gold
+  S10  Pricing
+       Components: pricing-grid (p-card x N, one .p-rec)
+
+  Add or remove sections freely. Keep IDs sequential (s1…sN).
+
+────────────────────────────────────────────────────────────
+STEP 5 · IMAGES
+────────────────────────────────────────────────────────────
+Use ONLY files from the IMAGES/ subfolder of the client folder.
+Add an <img> inside every .section-image-wrapper, .carousel-slide
+and .image-banner:
+
+  <div class="section-image-wrapper">
+    <img src="IMAGES/filename.jpg" alt="..." />
+    <div class="img-caption">Caption text</div>
+  </div>
+
+────────────────────────────────────────────────────────────
+STEP 6 · OUTPUT
+────────────────────────────────────────────────────────────
+Save as  index.html  in the CLIENT'S intake folder (same level
+as the Word document). Update the CSS/JS paths in <head>:
+
+  curadog.css  →  ../00 Template/curadog.css
+  curadog.js   →  ../00 Template/curadog.js
+
+────────────────────────────────────────────────────────────
+CONTENT RULES
+────────────────────────────────────────────────────────────
+· Write in the same language as the Word document
+· All text must come from the Word document — nothing omitted,
+  summarised, added or invented
+· Do not swap facts for hypotheses or vice versa
+· Names, prices, dates and durations must be exact
+· No em dashes (—). Use : · () , instead
+· Always use CSS variables, never hardcoded hex values
+· Translate "RECOMMENDED" (.t-card.featured ribbon + .p-badge)
+  to match the plan language
+
+────────────────────────────────────────────────────────────
+PRE-DELIVERY CHECKLIST
+────────────────────────────────────────────────────────────
+□ All Word document content is present in the HTML
+□ No sections missing, no content added
+□ Facts and hypotheses not swapped
+□ Names, prices, dates, durations unchanged
+□ All images from the client IMAGES/ folder
+□ Nav dropdown matches actual sections used
+□ CSS/JS paths updated to ../00 Template/
+□ All buttons, carousels, animations work
+□ Layout correct on desktop and mobile
+□ PDF/print version legible
+
+────────────────────────────────────────────────────────────
+COMPONENT QUICK REFERENCE
+────────────────────────────────────────────────────────────
+Callouts (one type per callout):
+  .callout-gold    friendly note     .callout-info    factual
+  .callout-danger  serious/stop      .callout-success positive
+
+Lists:
+  .lux-list          gold bullet
+  .lux-list.list-danger   red
+  .lux-list.list-success  green
+  .lux-list.list-orange   amber
+
+Image layouts:
+  .section-with-image.ir   text left | image right
+  .section-with-image.il   image left | text right
+
+Ladder rung colours (inline style on .rcirc and .rtag):
+  Warning  var(--warning-bg/border/text)
+  Gold     var(--gold-pale) / var(--gold) / var(--gold-dark)
+  Blue     var(--info-bg/border/text)
+  Navy     var(--primary) / var(--primary-l) / #fff
+
+Depth block bars: data-w="0-100" (visual proportion, not from doc)
+
+Quote attribution: "Field Note · CuraDog Training"
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+-->
+
+<!-- ═══════════════════════════════════════════════════════
+     PLAN CONFIG — edit only the values in PLAN = { ... }
+     ═══════════════════════════════════════════════════════ -->
+<script id="plan-config">
+const PLAN = {
+  dogs:     "[DOG NAME(S)]",
+  owner:    "[OWNER NAME]",
+  location: "[LOCATION]",
+  year:     "2026",
+  lang:     "en",             // en | nl | es | pap
+  planType: "[PLAN TYPE]",    // e.g. "Private Training Plan · 2026"
+  heroImg:  "HD both dogs.png",
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-plan]').forEach(el => {
+    const v = PLAN[el.dataset.plan];
+    if (v !== undefined) el.textContent = v;
+  });
+  const bg = document.getElementById('heroBg');
+  if (bg) bg.style.backgroundImage = 'url("' + PLAN.heroImg + '")';
+  document.title = PLAN.dogs + ' · Training Plan | CuraDog Training';
+});
+</script>
+
+<div id="progressBar"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+     Edit: hero-sub (one sentence from the Word document)
+     and the title suffix ("Training Plan" — translate if needed).
+     Everything else fills from PLAN above.
+     ═══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-plan="planType"></div>
+    <div class="medallion" aria-hidden="true">
+      <div class="arc-text">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <path id="arcTop" d="M 60,200 a 140,140 0 1,1 280,0" />
+            <path id="arcBot" d="M 60,200 a 140,140 0 1,0 280,0" />
+          </defs>
+          <text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">CURADOG · TRAINING · CARE</textPath></text>
+          <text><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BEHAVIOR · GUIDANCE · <tspan data-plan="year"></tspan></textPath></text>
+        </svg>
+      </div>
+      <div class="ring"><div class="ring-inner"><img src="logo.png" alt="CuraDog Training" /></div></div>
+    </div>
+    <h1><span class="hl" data-plan="dogs"></span><br>[Training Plan / Trainingsplan / Plan de Entrenamiento]</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">[One sentence from the Word document that summarises the dog's situation or the plan's core goal]</p>
+    <div class="hero-meta">
+      <span>For <strong data-plan="owner"></strong></span>
+      <span>Location <strong data-plan="location"></strong></span>
+      <span>Prepared by <strong>CuraDog Training</strong></span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     STICKY NAV — update <li> items to match actual sections
+     ═══════════════════════════════════════════════════════ -->
+<nav class="toc-nav" id="tocNav">
+  <div class="toc-inner">
+    <div class="toc-brand">
+      <img src="logo.png" alt="CuraDog">
+      <span class="toc-logo" data-plan="dogs"></span>
+    </div>
+    <div class="toc-spacer"></div>
+    <div class="toc-drop-wrap">
+      <button class="toc-current-btn" id="tocBtn">
+        <span id="tocCurrentLabel">1 · [Section 1 Label]</span>
+        <span class="toc-arrow">▾</span>
+      </button>
+      <div class="toc-dropdown" id="tocDropdown">
+        <ul class="toc-drop-list" id="tocDropList">
+          <li><a href="#s1">1 · [Section 1]</a></li>
+          <li><a href="#s2">2 · [Section 2]</a></li>
+          <li><a href="#s3">3 · [Section 3]</a></li>
+          <li><a href="#s4">4 · [Section 4]</a></li>
+          <li><a href="#s5">5 · [Section 5]</a></li>
+          <li><a href="#s6">6 · [Section 6]</a></li>
+          <li><a href="#s7">7 · [Section 7]</a></li>
+          <li><a href="#s8">8 · [Section 8]</a></li>
+          <li><a href="#s9">9 · [Section 9]</a></li>
+          <li><a href="#s10">10 · [Section 10]</a></li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn-pdf" type="button" onclick="downloadPDF()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      PDF
+    </button>
+  </div>
+</nav>
+
+<button class="fab-pdf" type="button" onclick="downloadPDF()">PDF</button>
+
+<main class="main-container">
+
+  <!-- DOC HEADER -->
+  <div class="doc-header section" id="doc-top">
+    <p class="overline" data-plan="planType"></p>
+    <h2>[Plan Title]<br>for <em data-plan="dogs"></em></h2>
+    <div class="gold-line"></div>
+    <p class="meta">[Session type] &nbsp;·&nbsp; <span data-plan="location"></span> &nbsp;·&nbsp; <span data-plan="year"></span></p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S1 · Intro / Welcome
+       Word: introduction / opening paragraphs
+       Components: section-with-image ir · p × N · callout-gold
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="section-with-image ir">
+      <div>
+        <p>[Paragraph from Word document]</p>
+        <p>[Paragraph from Word document]</p>
+        <ul class="lux-list">
+          <li>[Item from Word document]</li>
+          <li>[Item from Word document]</li>
+          <li>[Item from Word document]</li>
+        </ul>
+        <div class="callout callout-gold">
+          <div class="ct">⚠ [Callout title]</div>
+          <p>[Content from Word document]</p>
+        </div>
+      </div>
+      <div class="section-image-wrapper">
+        <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+        <div class="img-caption">[Caption]</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S2 · Dog Profile(s)
+       Word: general information about the dog(s)
+       Components: section-with-image il · lux-list · tag-pill · callout-success
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="section-with-image il">
+      <div class="section-image-wrapper">
+        <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+        <div class="img-caption">[Caption]</div>
+      </div>
+      <div>
+        <p>[Paragraph from Word document]</p>
+        <ul class="lux-list">
+          <li>[Item from Word document]</li>
+          <li>[Item from Word document]</li>
+          <li>[Item from Word document]</li>
+        </ul>
+        <span class="tag-pill" style="background:var(--success-bg);color:var(--success-text);border:1px solid var(--success-border);">[Tag from Word document]</span>
+        <div class="callout callout-success" style="margin-top:1.2rem;">
+          <div class="ct">✓ [Callout title]</div>
+          <p>[Content from Word document]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       IMAGE BANNER — quote must come from the Word document
+       Use 1-2 per plan, between major thematic shifts
+       ═══════════════════════════════════════════════════ -->
+  <div class="image-banner section">
+    <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+    <div class="image-banner-overlay">
+      <div class="banner-quote">
+        <div class="q">"[Key sentence from the Word document]"</div>
+        <div class="qa">Field Note · CuraDog Training</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S3 · Key Focus Areas
+       Word: list of main problems or concerns
+       Components: p · lux-list list-orange · p
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <p>[Introductory paragraph from Word document]</p>
+    <ul class="lux-list list-orange">
+      <li>[Issue from Word document]</li>
+      <li>[Issue from Word document]</li>
+      <li>[Issue from Word document]</li>
+      <li>[Issue from Word document]</li>
+    </ul>
+    <p>[Closing paragraph from Word document]</p>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S4 · Behavioural Analysis
+       Word: observations, why it persists, physical factors,
+             inter-dog dynamics (use subsections per topic)
+       Components: p · hormone-badges · p · callout-info · qb
+                   subsection + callout-danger
+                   subsection + callout-gold
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <p>[Observation paragraph from Word document]</p>
+    <div class="hormone-badges">
+      <div class="hormone-badge"><div class="dot"></div>[Behaviour marker from Word document]</div>
+      <div class="hormone-badge"><div class="dot"></div>[Behaviour marker from Word document]</div>
+      <div class="hormone-badge"><div class="dot"></div>[Behaviour marker from Word document]</div>
+      <div class="hormone-badge"><div class="dot"></div>[Behaviour marker from Word document]</div>
+    </div>
+    <p>[Analysis paragraph from Word document]</p>
+    <div class="callout callout-info">
+      <div class="ct">🛈 [Why behaviour persists]</div>
+      <p>[Explanation from Word document]</p>
+    </div>
+    <p class="qb">"[Pull quote — key insight from the Word document]"</p>
+
+    <div class="subsection">
+      <h3 class="sub-title">[Subsection title — e.g. physical factors]</h3>
+    </div>
+    <p>[Paragraph from Word document]</p>
+    <div class="callout callout-danger">
+      <div class="ct">⚠ [Serious concern title]</div>
+      <p>[Content from Word document]</p>
+    </div>
+
+    <div class="subsection">
+      <h3 class="sub-title">[Subsection title — e.g. inter-dog dynamics]</h3>
+    </div>
+    <p>[Paragraph from Word document]</p>
+    <div class="callout callout-gold">
+      <div class="ct">⚠ [Friendly warning title]</div>
+      <p>[Content from Word document]</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       OPTIONAL SECOND BANNER
+       ═══════════════════════════════════════════════════ -->
+  <div class="image-banner section">
+    <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+    <div class="image-banner-overlay">
+      <div class="banner-quote">
+        <div class="q">"[Second key quote from the Word document]"</div>
+        <div class="qa">Field Note · CuraDog Training</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S5 · Daily Life
+       Word: walking, rest, feeding, routine
+       Components: album-feature carousel · subsection × N
+                   lux-list list-success · callout-info · callout-danger
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-number">05</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="album-feature">
+      <div class="carousel" data-autoplay="5000">
+        <div class="carousel-track">
+          <div class="carousel-slide active">
+            <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+            <div class="carousel-caption"><span class="num">01 / 03</span>[Caption]</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+            <div class="carousel-caption"><span class="num">02 / 03</span>[Caption]</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+            <div class="carousel-caption"><span class="num">03 / 03</span>[Caption]</div>
+          </div>
+        </div>
+        <button class="carousel-prev" aria-label="Previous">‹</button>
+        <button class="carousel-next" aria-label="Next">›</button>
+        <div class="carousel-dots"></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="sub-title">[Subsection — e.g. Walking &amp; Leash]</h3>
+    </div>
+    <p>[Paragraph from Word document]</p>
+    <ul class="lux-list list-success">
+      <li>[Goal or outcome from Word document]</li>
+      <li>[Goal or outcome from Word document]</li>
+      <li>[Goal or outcome from Word document]</li>
+    </ul>
+
+    <div class="subsection">
+      <h3 class="sub-title">[Subsection — e.g. Rest at Home]</h3>
+    </div>
+    <p>[Paragraph from Word document]</p>
+    <div class="callout callout-info">
+      <div class="ct">🛈 [Callout title]</div>
+      <p>[Content from Word document]</p>
+    </div>
+
+    <div class="subsection">
+      <h3 class="sub-title">[Subsection — e.g. Feeding]</h3>
+    </div>
+    <p>[Paragraph from Word document]</p>
+    <div class="callout callout-danger">
+      <div class="ct">🚫 [Warning title]</div>
+      <p>[Content from Word document]</p>
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S6 · Specific Topics  (move, pool, environment, etc.)
+       Word: any specific situational topics
+       Components: section-with-image ir · callout-success
+                   lux-list · subsection · callout-danger · callout-info
+       Remove this section if the Word doc has no such topics.
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <div class="section-number">06</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="section-with-image ir">
+      <div>
+        <p>[Paragraph from Word document]</p>
+        <div class="callout callout-success">
+          <div class="ct">✓ [Positive framing title]</div>
+          <p>[Content from Word document]</p>
+        </div>
+        <ul class="lux-list">
+          <li>[Action item from Word document]</li>
+          <li>[Action item from Word document]</li>
+          <li>[Action item from Word document]</li>
+        </ul>
+      </div>
+      <div class="section-image-wrapper">
+        <img src="IMAGES/[filename.jpg]" alt="[Description]" />
+        <div class="img-caption">[Caption]</div>
+      </div>
+    </div>
+    <div class="subsection">
+      <h3 class="sub-title">[Subsection title]</h3>
+    </div>
+    <p>[Paragraph from Word document]</p>
+    <div class="callout callout-danger">
+      <div class="ct">🚫 [Do-not title]</div>
+      <p>[Content from Word document]</p>
+    </div>
+    <p>[Paragraph from Word document]</p>
+    <div class="callout callout-info">
+      <div class="ct">🛈 [Safety note title]</div>
+      <p>[Content from Word document]</p>
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S7 · Training Options / Phases
+       Word: training levels or phase descriptions
+       Components: training-grid · t-card × N (one .featured)
+       Translate .t-card.featured ribbon if lang != en:
+         add <style>.t-card.featured::before{content:'AANBEVOLEN';}</style>
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <div class="section-number">07</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="training-grid">
+
+      <div class="t-card">
+        <div class="t-tier">[Tier — e.g. Phase 1]</div>
+        <h3>[Option name from Word document]</h3>
+        <div class="t-sub">"[Subtitle from Word document]"</div>
+        <p>[Description from Word document]</p>
+        <div class="t-footer">[Duration/format from Word document]</div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-tier">[Tier — e.g. Phase 1 + 2]</div>
+        <h3>[Option name from Word document]</h3>
+        <div class="t-sub">"[Subtitle from Word document]"</div>
+        <p>[Description from Word document]</p>
+        <div class="t-footer">[Duration/format from Word document]</div>
+      </div>
+
+      <div class="t-card featured">
+        <div class="t-tier">[Tier — e.g. Phase 1 + 2 + 3]</div>
+        <h3>[Recommended option from Word document]</h3>
+        <div class="t-sub">"[Subtitle from Word document]"</div>
+        <p>[Description from Word document]</p>
+        <div class="t-footer">[Duration/format from Word document]</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S8 · Planning Options
+       Word: timing / planning scenarios
+       Components: p · ladder (rung × N) · depth-block · p
+       depth-block data-w values: visual proportion (0-100),
+         NOT from the Word doc — reflects relative scope.
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <div class="section-number">08</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <p>[Introductory paragraph from Word document]</p>
+    <div class="ladder">
+      <div class="rung">
+        <div class="rcirc" style="background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text);">1</div>
+        <div class="rcont">
+          <div class="rtitle">[Option A from Word document]</div>
+          <div class="rdesc">[Description from Word document]</div>
+          <span class="rtag" style="background:var(--warning-bg);color:var(--warning-text);border:1px solid var(--warning-border);">[Short label]</span>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="rcirc" style="background:var(--gold-pale);border-color:var(--gold);color:var(--gold-dark);">2</div>
+        <div class="rcont">
+          <div class="rtitle">[Option B from Word document]</div>
+          <div class="rdesc">[Description from Word document]</div>
+          <span class="rtag" style="background:var(--gold-pale);color:var(--gold-dark);border:1px solid var(--gold);">[Short label]</span>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="rcirc" style="background:var(--info-bg);border-color:var(--info-border);color:var(--info-text);">3</div>
+        <div class="rcont">
+          <div class="rtitle">[Option C from Word document]</div>
+          <div class="rdesc">[Description from Word document]</div>
+          <span class="rtag" style="background:var(--info-bg);color:var(--info-text);border:1px solid var(--info-border);">[Short label]</span>
+        </div>
+      </div>
+    </div>
+    <div class="depth-block" id="depthBlock">
+      <p class="db-title">[Depth block title]</p>
+      <div class="db-arrow">[Depth block subtitle]</div>
+      <div class="db-comparison">
+        <div class="db-row">
+          <span class="db-lbl">[Option A]</span>
+          <div class="db-track"><div class="db-b" data-w="40" style="background:linear-gradient(90deg,#c9a84c,#e8c970);"></div></div>
+          <span class="db-pct">[Descriptor]</span>
+        </div>
+        <div class="db-row">
+          <span class="db-lbl">[Option B]</span>
+          <div class="db-track"><div class="db-b" data-w="70" style="background:linear-gradient(90deg,#B8943F,#E8D5A3);"></div></div>
+          <span class="db-pct">[Descriptor]</span>
+        </div>
+        <div class="db-row">
+          <span class="db-lbl">[Option C]</span>
+          <div class="db-track"><div class="db-b" data-w="100" style="background:linear-gradient(90deg,#2d7a50,#1e5a3a);"></div></div>
+          <span class="db-pct">[Descriptor]</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:1.4rem;">[Closing paragraph from Word document]</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       S9 · Recommendation
+       Word: trainer's recommendation
+       Components: rec-box · callout-gold
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <div class="section-number">09</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="rec-box">
+      <div class="rec-icon">🏆</div>
+      <h3>[Recommended option from Word document]</h3>
+      <div class="rec-tag">"[Recommendation subtitle from Word document]"</div>
+      <p>[Explanation from Word document]</p>
+      <p>[Second paragraph from Word document — optional]</p>
+      <div class="rec-price">
+        <small>[Price label from Word document]</small>
+        <span class="v">[Price from Word document]</span>
+      </div>
+    </div>
+    <div class="callout callout-gold" style="margin-top:2rem;">
+      <div class="ct">⚠ [Minimum option title]</div>
+      <p>[Minimum required option and urgency from Word document]</p>
+    </div>
+  </section>
+
+  <div class="section-divider section"><div class="div-orn">✦ ✦ ✦</div></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       S10 · Pricing
+       Word: all pricing options
+       Components: pricing-grid · p-card × N (one .p-rec)
+       Translate "RECOMMENDED" on .p-badge if lang != en.
+       p-amount: <span class="p-cur">[symbol]</span>[number]
+       ═══════════════════════════════════════════════════ -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <div class="section-number">10</div>
+      <div class="section-title-group">
+        <div class="section-overline">[Overline]</div>
+        <h2 class="section-title">[Title]</h2>
+        <div class="section-title-underline"></div>
+      </div>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="p-card">
+        <div class="p-icon">🐾</div>
+        <div class="p-name">[Option name from Word document]</div>
+        <div class="p-sub">"[Subtitle from Word document]"</div>
+        <div class="p-amount"><span class="p-cur">[Symbol]</span>[Amount]</div>
+        <ul class="p-details">
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+        </ul>
+        <p class="p-note"><em>[Note from Word document]</em></p>
+      </div>
+
+      <div class="p-card">
+        <div class="p-icon">🌿</div>
+        <div class="p-name">[Option name from Word document]</div>
+        <div class="p-sub">"[Subtitle from Word document]"</div>
+        <div class="p-amount"><span class="p-cur">[Symbol]</span>[Amount]</div>
+        <ul class="p-details">
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+        </ul>
+        <p class="p-note"><em>[Note from Word document]</em></p>
+      </div>
+
+      <div class="p-card p-rec">
+        <div class="p-badge">RECOMMENDED</div>
+        <div class="p-icon">🏆</div>
+        <div class="p-name">[Recommended option from Word document]</div>
+        <div class="p-sub">"[Subtitle from Word document]"</div>
+        <div class="p-amount"><span class="p-cur">[Symbol]</span>[Amount]</div>
+        <ul class="p-details">
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+        </ul>
+        <p class="p-note"><em>[Note from Word document]</em></p>
+      </div>
+
+      <div class="p-card">
+        <div class="p-icon">🏠</div>
+        <div class="p-name">[Option name from Word document]</div>
+        <div class="p-sub">"[Subtitle from Word document]"</div>
+        <div class="p-amount"><span class="p-cur">[Symbol]</span>[Amount]</div>
+        <ul class="p-details">
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+          <li>[Detail from Word document]</li>
+        </ul>
+        <p class="p-note"><em>[Note from Word document]</em></p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER — [data-plan] values auto-fill from PLAN object -->
+<footer class="site-footer">
+  <div class="f-logo-wrap">
+    <img src="logo.png" alt="CuraDog Training" class="f-logo-img">
+    <div class="f-logo">CURADOG TRAINING</div>
+  </div>
+  <div class="f-tag">Structure · Guidance · Transformation</div>
+  <div class="f-line"></div>
+  <p class="f-meta"><span data-plan="owner"></span> &nbsp;·&nbsp; <span data-plan="dogs"></span> &nbsp;·&nbsp; <span data-plan="year"></span> &nbsp;·&nbsp; Private &amp; Confidential</p>
+</footer>
+
+<script src="curadog.js"></script>
+<!--
+  CLIENT PLAN: change the src above to ../00 Template/curadog.js
+-->
+</body>
+</html>
